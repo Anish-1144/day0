@@ -1,0 +1,244 @@
+Phase 1 — Foundation ✅ Done
+✅ Project setup & dependencies installed
+✅ Android path issue fixed (260 char limit)
+✅ Gradle JVM heap tuned (4096m)
+✅ JDK 17 configured
+✅ Single ABI build (arm64-v8a) for dev
+✅ App runs on physical device (SM-M146B)
+✅ Navigation setup (Bottom Tab Navigator)
+✅ Zustand store created
+✅ AsyncStorage persistence wired
+
+Phase 2 — Core Dot Grid Engine
+File: src/utils/dateUtils.ts
+  ☐ getDaysInYear()      → returns 365 or 366 (leap year)
+  ☐ getCurrentDayOfYear() → returns current day number (1-365)
+  ☐ getYearProgress()    → returns 0.0 to 1.0 float
+  ☐ getDayOfYearFromDate() → convert any date to day number
+                             (used for special days highlighting)
+
+File: src/hooks/useDots.ts
+  ☐ Generate array of 365 dot objects
+  ☐ Each dot has: { index, day, state }
+  ☐ state = 'passed' | 'today' | 'remaining' | 'special'
+  ☐ Mark special days from store as 'special' state
+  ☐ Memoize with useMemo (avoid recalculation on every render)
+
+File: src/constants/layout.ts
+  ☐ SCREEN_WIDTH, SCREEN_HEIGHT from Dimensions
+  ☐ DOT_COLUMNS (default 20, from store)
+  ☐ DOT_RADIUS (calculated from spacing)
+  ☐ DOT_SPACING (from store)
+
+File: src/constants/colors.ts
+  ☐ Default color constants
+  ☐ COLORS.background     → #000000
+  ☐ COLORS.dotPassed      → #FFFFFF
+  ☐ COLORS.dotToday       → #FFD700
+  ☐ COLORS.dotRemaining   → #2A2A2A
+  ☐ COLORS.accent         → #FFD700
+  ☐ COLORS.text           → #FFFFFF
+  ☐ COLORS.textMuted      → #555555
+
+File: src/components/DotGrid.tsx
+  ☐ Accept dots[] + settings from store
+  ☐ Render each dot using Skia <Circle>
+  ☐ Apply color from store (passed/today/remaining)
+  ☐ Apply dot size from store
+  ☐ Apply dot spacing from store
+  ☐ Apply columns from store
+  ☐ Apply grid alignment (top/center/bottom)
+  ☐ Apply topOffset (to avoid lock screen clock)
+  ☐ Render background color from store
+  ☐ Render background image if set (Skia <Image>)
+  ☐ Render special day dots with custom color
+  ☐ Render special day dots with custom shape
+      → circle (default Skia <Circle>)
+      → star   (Skia <Path> with star path)
+      → heart  (Skia <Path> with heart path)
+  ☐ Render center text overlay if set
+  ☐ Render year % text if enabled
+  ☐ Today dot pulse animation (Skia useValue + timing)
+
+Phase 3 — Home Screen
+File: src/screens/HomeScreen.tsx
+  ☐ Show live DotGrid preview (full screen)
+  ☐ Show "Day X of 365" stat top left
+  ☐ Show "XX.X%" stat top right
+  ☐ ViewShot wrapper around DotGrid
+  ☐ Capture canvas as base64 on button press
+  ☐ "Set as Lock Screen" button
+  ☐ "Set as Home Screen" button
+  ☐ "Set Both" button
+  ☐ Loading spinner while setting wallpaper
+  ☐ Success alert after wallpaper set
+  ☐ Error alert with message if fails
+
+Phase 4 — Customize Screen (Editor)
+File: src/screens/CustomizeScreen.tsx
+  ☐ Top 42% → live DotGrid preview
+  ☐ Tab bar → Colors | Layout | Text | Days
+  ☐ Bottom panel → scrollable editor per tab
+
+  COLORS TAB:
+  ☐ Passed dots color row + ColorSwatch
+  ☐ Today dot color row + ColorSwatch
+  ☐ Remaining dots color row + ColorSwatch
+  ☐ Background color row + ColorSwatch
+  ☐ Tap swatch → opens WheelColorPicker inline
+  ☐ Color picker updates dot live in preview
+  ☐ "Pick from gallery" → opens image picker
+  ☐ Show thumbnail of selected bg image
+  ☐ Remove bg image button
+
+  LAYOUT TAB:
+  ☐ Dot size slider (2px → 10px)
+  ☐ Dot spacing slider (10px → 40px)
+  ☐ Columns slider (10 → 25)
+  ☐ Grid alignment segment (top/center/bottom)
+  ☐ Top offset slider (0% → 50%)
+      → moves grid down to avoid clock area
+  ☐ All sliders update preview live
+
+  TEXT TAB:
+  ☐ TextInput for center text (name/goal/word)
+  ☐ Toggle for show/hide year progress %
+  ☐ Font size slider (10px → 40px)
+  ☐ Text color swatch + color picker
+  ☐ Text position segment (top/center/bottom)
+  ☐ All changes update preview live
+
+  DAYS TAB:
+  ☐ List of added special days
+  ☐ Empty state message when no days added
+  ☐ "+ Add Special Day" button → opens modal
+
+File: src/components/AddSpecialDayModal.tsx
+  ☐ Date input field (DD/MM/YYYY format)
+  ☐ Label input (e.g. "Mom's Birthday")
+  ☐ Type selector
+      → Birthday 🎂
+      → Anniversary 💍
+      → Goal 🎯
+      → Custom ⭐
+  ☐ Dot color picker (WheelColorPicker)
+  ☐ Dot shape selector
+      → Circle
+      → Star
+      → Heart
+  ☐ Toggle: show countdown on wallpaper
+  ☐ Save button → addSpecialDay() to store
+  ☐ Cancel button → close modal
+  ☐ Validate date format before saving
+  ☐ Generate unique ID (Date.now().toString())
+
+Phase 5 — Special Days Screen
+File: src/screens/SpecialDaysScreen.tsx
+  ☐ List all special days from store
+  ☐ Show dot color preview per item
+  ☐ Show label, date, type per item
+  ☐ Show days remaining countdown per item
+  ☐ Swipe to delete (or delete button)
+  ☐ Tap to edit → opens AddSpecialDayModal
+  ☐ Empty state with illustration + CTA
+  ☐ "+ Add" button top right
+
+Phase 6 — Export Screen
+File: src/screens/ExportScreen.tsx
+  ☐ Full preview of final wallpaper
+  ☐ "Set Lock Screen" button
+  ☐ "Set Home Screen" button
+  ☐ "Set Both" button
+  ☐ "Save to Gallery" button
+      → saves PNG to phone gallery
+  ☐ "Share" button
+      → opens share sheet (Instagram, WhatsApp etc)
+  ☐ Loading state on all buttons
+  ☐ Success/error alerts
+
+File: src/utils/exportUtils.ts
+  ☐ captureCanvas(ref) → returns base64 string
+  ☐ saveToGallery(base64) → saves PNG using react-native-fs
+  ☐ shareImage(base64) → opens native share sheet
+
+Phase 7 — Native Android (Kotlin)
+File: android/app/src/main/java/com/dotyearwallpaper/WallpaperModule.kt
+  ✅ setWallpaper(base64, target) → sets wallpaper
+  ✅ isLockScreenSupported() → checks Android version
+  ☐ saveToGallery(base64, filename) → saves to MediaStore
+  ☐ requestStoragePermission() → runtime permission request
+
+File: android/app/src/main/java/com/dotyearwallpaper/WallpaperPackage.kt
+  ✅ Registers WallpaperModule
+
+File: android/app/src/main/AndroidManifest.xml
+  ✅ SET_WALLPAPER permission
+  ✅ SET_WALLPAPER_HINTS permission
+  ✅ READ_EXTERNAL_STORAGE permission
+  ✅ WRITE_EXTERNAL_STORAGE permission
+  ☐ READ_MEDIA_IMAGES (Android 13+)
+
+Phase 8 — State Management
+File: src/store/useSettingsStore.ts
+  ✅ DotSettings interface
+  ✅ TextSettings interface
+  ✅ All setters implemented
+  ✅ loadSettings() from AsyncStorage
+  ✅ saveSettings() to AsyncStorage
+  ✅ resetSettings() to defaults
+  ☐ Wire dot settings into DotGrid component
+  ☐ Wire text settings into DotGrid component
+
+File: src/store/useSpecialDaysStore.ts
+  ✅ SpecialDay interface
+  ✅ addSpecialDay()
+  ✅ updateSpecialDay()
+  ✅ removeSpecialDay()
+  ✅ loadSpecialDays() from AsyncStorage
+  ✅ saveSpecialDays() to AsyncStorage
+  ☐ Wire special days into useDots hook
+
+Phase 9 — Animations
+File: src/components/DotGrid.tsx
+  ☐ Today dot → pulse glow animation
+      → Skia useValue() for radius oscillation
+      → timing() loop 1.5s ease in/out
+  ☐ Special day dot → subtle color pulse
+  ☐ Grid entrance animation on first load
+      → dots fade in left to right
+      → staggered delay per dot
+
+Phase 10 — Polish & UX
+File: src/components/Header.tsx
+  ☐ App name top left
+  ☐ Reset button top right
+  ☐ Consistent across screens
+
+File: src/screens/HomeScreen.tsx
+  ☐ Swipe left → goes to Customize
+  ☐ Progress bar showing year completion
+
+General:
+  ☐ Loading screen while store loads
+  ☐ Haptic feedback on button press
+  ☐ Smooth tab switching animation
+  ☐ Handle edge cases
+      → leap year (366 dots)
+      → day 1 of year
+      → day 365 of year
+  ☐ Test on different screen sizes
+  ☐ Test on Android 7, 10, 13, 14
+
+Phase 11 — Release Build
+File: android/gradle.properties
+  ☐ Change reactNativeArchitectures back to all 4 ABIs
+      armeabi-v7a,arm64-v8a,x86,x86_64
+
+File: android/app/build.gradle
+  ☐ Set versionCode and versionName
+  ☐ Set applicationId
+
+  ☐ Generate signed APK / AAB
+  ☐ Test release build on device
+  ☐ Upload to Google Play Console
+

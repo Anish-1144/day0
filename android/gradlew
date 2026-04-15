@@ -88,6 +88,20 @@ APP_BASE_NAME=${0##*/}
 # Discard cd standard output in case $CDPATH is set (https://github.com/gradle/gradle/issues/25036)
 APP_HOME=$( cd -P "${APP_HOME:-./}" > /dev/null && printf '%s\n' "$PWD" ) || exit
 
+# Windows Git Bash: same short Gradle home as gradlew.bat (Ninja MAX_PATH + Prefab under Gradle caches).
+case "$(uname -s)" in
+  CYGWIN*|MINGW*|MSYS*)
+    if [ -z "${GRADLE_USER_HOME:-}" ]; then
+      _sd="${SYSTEMDRIVE:-C:}"
+      GRADLE_USER_HOME="${_sd}/rngradle"
+    fi
+    ;;
+  *)
+    GRADLE_USER_HOME=$( cd -P "$APP_HOME/.." > /dev/null && printf '%s\n' "$PWD/.gradle-local" ) || exit
+    ;;
+esac
+export GRADLE_USER_HOME
+
 # Use the maximum available, or set MAX_FD != -1 to use that value.
 MAX_FD=maximum
 

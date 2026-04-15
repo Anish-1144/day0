@@ -1,0 +1,9 @@
+npm run android:deep-clean
+npm run android:gradle-stop
+npm run android 
+cleaning
+
+
+npm run android:gradle-stop
+npm run android:deep-clean
+npm run android

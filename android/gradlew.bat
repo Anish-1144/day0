@@ -40,6 +40,12 @@ set APP_HOME=%DIRNAME%
 @rem Resolve any "." and ".." in APP_HOME to make it shorter.
 for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 
+@rem In-repo .gradle-local: DSL cache rename issues. AppData\...\caches\...\transforms\... + RN headers
+@rem exceeds MAX_PATH for Ninja. Match scripts/run-android.js (%SystemDrive%\rngradle). Override with GRADLE_USER_HOME.
+if not defined GRADLE_USER_HOME (
+  set "GRADLE_USER_HOME=%SystemDrive%\rngradle"
+)
+
 @rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
 set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
 
@@ -78,8 +84,8 @@ goto fail
 set CLASSPATH=
 
 
-@rem Execute Gradle
-"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
+@rem Execute Gradle (explicit --gradle-user-home so wrapper/daemon cannot reuse sandbox cache)
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Duser.home=%USERPROFILE%" "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" --gradle-user-home "%GRADLE_USER_HOME%" %*
 
 :end
 @rem End local scope for the variables with windows NT shell
